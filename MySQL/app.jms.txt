@@ -1,0 +1,21 @@
+
+
+app.post("/auth/signup", (req, res) => {
+    const { userid, password, name, email } = req.body;
+    res.json({ message: "회원가입 성공!" });
+});
+
+app.post("/auth/login", (req, res) => {
+    const { userid, password } = req.body;
+
+
+    if (userid === "test" && password === "1234") {
+        res.json({ message: "로그인 성공!", token: "sample.jwt.token" });
+    } else {
+        res.status(401).json({ message: "아이디 또는 비밀번호가 틀렸습니다." });
+    }
+});
+
+app.listen(8080, () => {
+    console.log("http://localhost:8080 에서 클라이언트 사용 가능");
+});
